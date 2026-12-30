@@ -24,3 +24,27 @@ def listar():
     "SELECT id, valor_centavos, categoria, data FROM gastos ORDER BY data, id"
 )
         return cursor.fetchall()
+
+def apagar(gasto_id):
+    with conectar() as con:
+        cursor = con.execute("DELETE FROM gastos WHERE id =?", (gasto_id,)) 
+        return cursor.rowcount
+
+def apagar_todos():
+    with conectar() as con:
+        cursor = con.execute("DELETE FROM gastos")
+        con.execute("DELETE FROM sqlite_sequence WHERE name = 'gastos'")
+        return cursor.rowcount
+
+def total_gastos(mes):
+   with conectar() as con:
+        cursor = con.execute(
+            """
+            SELECT categoria, SUM(valor_centavos)
+            FROM gastos
+            WHERE data LIKE ?
+            GROUP BY categoria
+            """,
+            (f"{mes}%",),
+        )
+        return cursor.fetchall()
