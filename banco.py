@@ -17,3 +17,10 @@ def adicionar (valor_centavos, categoria, data):
             "INSERT INTO gastos (valor_centavos, categoria, data) VALUES (?, ?, ?)",
             (valor_centavos, categoria, data)
         )
+
+def listar():
+    with conectar() as con:
+        cursor = con.execute(
+    "SELECT id, valor_centavos, categoria, data FROM gastos ORDER BY data, id"
+)
+        return cursor.fetchall()
