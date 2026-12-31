@@ -16,7 +16,7 @@ Python, SQLite, Tkinter, openpyxl e unittest
 Requer Python 3 no Windows.
 
 ```
-git clone https://github.com/fracklin-gb/controle_gastos.git
+git clone https://github.com/francklin-gb/controle_gastos.git
 cd controle_gastos
 python -m pip install -r requirements.txt
 python "Controle de Gastos.pyw"
