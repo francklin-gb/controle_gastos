@@ -56,7 +56,7 @@ while True:
 
     elif opcao == '5':
         mes = date.today().isoformat()[:7]
-        resultados = banco.total_gastos(mes)
+        resultados = banco.total_por_categoria(mes)
 
         if not resultados:
             print('Nenhum gasto neste mês.')

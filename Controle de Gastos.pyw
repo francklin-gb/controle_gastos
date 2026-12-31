@@ -17,7 +17,7 @@ def salvar():
     except (ValueError, OverflowError):
         centavos = 0
 
-    categoria = campo_categoria.get().strip().lower()
+    categoria = campo_categoria.get().strip().capitalize()
 
     if centavos <= 0 or not categoria:
         messagebox.showerror("Erro", "Informe um valor positivo e uma categoria.")
@@ -54,6 +54,7 @@ def apagar():
 
 janela = tk.Tk()
 janela.title("Controle de Gastos")
+janela.iconbitmap("icone.ico")
 
 tk.Label(janela, text="Valor (R$)").pack(padx=40, pady=(15, 0))
 campo_valor = tk.Entry(janela)
