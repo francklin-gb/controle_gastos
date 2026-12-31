@@ -1,15 +1,23 @@
 import sqlite3
+from contextlib import contextmanager
 
+CAMINHO = 'gastos.db'
+
+@contextmanager
 def conectar():
-    con = sqlite3.connect('gastos.db')
-    cursor = con.cursor()
-    cursor.execute('''CREATE TABLE IF NOT EXISTS gastos (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        valor_centavos INTEGER NOT NULL CHECK (valor_centavos >= 0),
-        categoria TEXT NOT NULL,
-        data TEXT NOT NULL
-    )''')
-    return con
+    con = sqlite3.connect(CAMINHO)
+    try:
+        with con:
+            cursor = con.cursor()
+            cursor.execute('''CREATE TABLE IF NOT EXISTS gastos (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                valor_centavos INTEGER NOT NULL CHECK (valor_centavos >= 0),
+                categoria TEXT NOT NULL,
+                data TEXT NOT NULL
+            )''')
+            yield con
+    finally:
+        con.close()
 
 def adicionar (valor_centavos, categoria, data):
     with conectar() as con:
@@ -36,7 +44,7 @@ def apagar_todos():
         con.execute("DELETE FROM sqlite_sequence WHERE name = 'gastos'")
         return cursor.rowcount
 
-def total_gastos(mes):
+def total_por_categoria(mes):
    with conectar() as con:
         cursor = con.execute(
             """
@@ -44,6 +52,7 @@ def total_gastos(mes):
             FROM gastos
             WHERE data LIKE ?
             GROUP BY categoria
+            ORDER BY categoria
             """,
             (f"{mes}%",),
         )
