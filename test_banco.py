@@ -24,7 +24,7 @@ class TestBanco(unittest.TestCase):
     def test_total_gastos_mes(self):
         banco.adicionar(1000, "transporte", "2026-12-01")
         banco.adicionar(2000, "lanche", "2026-12-15")
-        resultados = banco.total_por_categoria-("2026-12")
+        resultados = banco.total_por_categoria("2026-12")
 
         self.assertEqual(resultados, [('lanche', 2000), ('transporte', 1000)])
         

@@ -1,9 +1,9 @@
 from datetime import date
 import banco
-
+import exportar
 
 while True:
-    print("\n1 - Adicionar / 2 - Listar / 3 - Apagar / 4 - Apagar Todos / 5 - Total do Mês / 0 - Sair")
+    print("\n1 - Adicionar / 2 - Listar / 3 - Apagar / 4 - Apagar Todos / 5 - Total do Mês / 6 - Exportar para Excell / 0 - Sair")
     opcao = input("Escolha uma opção: ").strip()
 
     if opcao == '1':
@@ -68,6 +68,13 @@ while True:
             total += centavos
 
         print(f'Total do mês: R${total / 100:.2f}')
+
+    elif opcao == '6':
+        try:
+            exportar.exportar_xlsx(banco.listar())
+            print('Planilha gastos.xlsx criada!')
+        except PermissionError:
+            print("Erro: Não foi possível criar o arquivo. Feche a planilha se estiver aberto e tente novamente.")
 
     elif opcao == '0':
         break
